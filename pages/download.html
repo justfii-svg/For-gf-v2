@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Gift ❤️</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body class="game-page">
+
+  <section class="game-section">
+    <div class="glass-card" style="text-align: center;">
+      <h2 style="font-family: 'Playfair Display', serif;">Kartu Kenangan 💌</h2>
+      <input type="text" id="namaInput" placeholder="Tulis panggilan sayangmu..." 
+             style="padding: 12px; border-radius: 8px; border: 1px solid #ff4d79; background: #2d1b36; color: white; margin-bottom: 20px; width: 80%; text-align: center;">
+      <br>
+      <button id="downloadBtn" class="btn" style="background: #ff4d79; border: none; cursor: pointer;">Simpan Kartu (PNG) 📸</button>
+    </div>
+  </section>
+
+  <div id="capture-card" style="
+    position: absolute; 
+    left: -9999px; 
+    top: 0;
+    padding: 80px; 
+    background: radial-gradient(circle at top right, #2d1b36, #0f0c1b); 
+    color: #f3eff5; 
+    width: 600px; 
+    height: 400px; 
+    text-align: center; 
+    border-radius: 25px; 
+    font-family: 'Poppins', sans-serif; 
+    border: 10px solid #ff4d79; 
+    box-sizing: border-box;">
+    
+    <div style="height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 15px;">
+        <h1 style="font-family: 'Playfair Display', serif; font-size: 42px; color: #fff; margin: 0;">I LOVE U</h1>
+        <div style="width: 60px; height: 2px; background: #ff4d79;"></div>
+        <p style="font-size: 17px; line-height: 1.6; color: #d1c8d6; font-style: italic; max-width: 85%;">
+            "Terima kasih untuk tawa dan cerita yang kita bagi. Aku menantikan ribuan momen indah lainnya bersama kamu, karena bersamamu adalah tempat favoritku."
+        </p>
+        <p id="hasilInput" style="font-size: 22px; color: #ff4d79; font-weight: bold; margin: 10px 0;"></p>
+        <div style="margin-top: 15px;">
+            <p style="font-size: 12px; color: #888; letter-spacing: 3px;">WITH ALL MY LOVE</p>
+            <strong style="font-size: 20px;">fiqi</strong>
+        </div>
+    </div>
+  </div>
+
+  <script>
+    let isProcessing = false;
+    document.getElementById('downloadBtn').addEventListener('click', async () => {
+      if (isProcessing) return;
+      isProcessing = true;
+      
+      const btn = document.getElementById('downloadBtn');
+      const card = document.getElementById('capture-card');
+      const namaInput = document.getElementById('namaInput').value;
+      
+      document.getElementById('hasilInput').textContent = namaInput ? "Untuk: " + namaInput : "";
+      btn.textContent = "Sedang membuat...";
+
+      try {
+        // html2canvas bekerja lebih baik jika elemen ada di DOM (walau di luar layar)
+        const canvas = await html2canvas(card, {
+          scale: 3,
+          backgroundColor: null,
+          useCORS: true,
+          width: 600,  // Paksa ukuran lebar
+          height: 400  // Paksa ukuran tinggi
+        });
+        
+        const link = document.createElement('a');
+        link.download = 'Kartu-Kenangan-Fiqi.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } catch (err) {
+        alert("Gagal menyimpan kartu, coba lagi ya!");
+      } finally {
+        btn.textContent = "Simpan Kartu (PNG) 📸";
+        isProcessing = false;
+      }
+    });
+  </script>
+<script src="../script.js"></script>
+
+<audio id="bgmusic" loop>
+  <source src="../assets/music/song.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn">🎵 Play Music</button>
+</body>
+
+</html>

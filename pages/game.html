@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Game ❤️</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="game-page">
+
+  <!-- Background Hati -->
+  <div class="hearts">
+    <span>❤</span><span>❤</span><span>❤</span><span>❤</span>
+    <span>❤</span><span>❤</span><span>❤</span><span>❤</span>
+  </div>
+
+  <section class="game-section">
+    <!-- Kontainer Judul Game biar lebih ramai -->
+    <div class="game-header">
+      <p style="font-family: 'Poppins', sans-serif; text-transform: uppercase; letter-spacing: 3px; color: #888; font-size: 0.8rem;">Fiqi's Love Challenge</p>
+      <div style="width: 40px; height: 2px; background: #ff4d79; margin: 10px auto;"></div>
+    </div>
+
+    <!-- Kotak Game Utama -->
+    <div class="glass-card game-card">
+      
+      <!-- Stiker/Emoji Atas -->
+      <div id="stiker" style="font-size: 60px; margin-bottom: 10px;">🤫</div>
+      
+      <h2 id="question" style="font-family: 'Playfair Display', serif; font-size: 2.2rem; font-style: italic; margin-bottom: 10px;">
+        Sayang aku nggak?
+      </h2>
+      
+      <!-- Teks tambahan biar rame -->
+      <p id="sub-question" style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 30px;">
+        Jawab jujur ya, jangan bohong! ✨
+      </p>
+      
+      <div class="btn-group">
+        <button id="yesBtn" class="btn">Sayang banget! ❤️</button>
+        <button id="noBtn" class="btn">Enggak</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const question = document.getElementById('question');
+    const subQuestion = document.getElementById('sub-question');
+    const stiker = document.getElementById('stiker');
+    let fontSize = 16; 
+
+    // Daftar stiker/emoji gemas
+    const emojis = ['🥺', '🤔', '🤨', '😭', '🤡', '😤'];
+
+    yesBtn.addEventListener('click', () => {
+      window.location.href = 'thanks.html';
+    });
+
+    noBtn.addEventListener('mouseover', moveButton);
+    noBtn.addEventListener('click', moveButton);
+
+    function moveButton() {
+      // Tombol Enggak lari-lari
+      noBtn.style.position = 'fixed'; 
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 50);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 50);
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+
+      // Tombol Yes membesar
+      fontSize += 8;
+      yesBtn.style.fontSize = fontSize + 'px';
+      yesBtn.style.padding = (12 + (fontSize/5)) + 'px ' + (28 + (fontSize/2)) + 'px';
+      
+      // Ganti Teks & Stiker
+      question.textContent = "Hahaha, gak bisa kabur!";
+      subQuestion.textContent = "Udah, pencet 'Sayang banget!' aja... 😋";
+      
+      const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+      stiker.textContent = randomEmoji;
+    }
+  </script>
+    <script src="../script.js"></script>
+  <audio id="bgmusic" loop>
+  <source src="../assets/music/song.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn">🎵 Play Music</button>
+</body>
+</html>

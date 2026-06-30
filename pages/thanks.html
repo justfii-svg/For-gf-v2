@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Thank You ❤️</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body style="margin: 0; background-color: #0f0c1b; color: white; min-height: 100vh; display: flex; justify-content: center; align-items: center; font-family: 'Poppins', sans-serif;">
+
+  <div class="hearts">
+    <span>❤</span><span>❤</span><span>❤</span><span>❤</span>
+    <span>❤</span><span>❤</span><span>❤</span><span>❤</span>
+    <span>❤</span><span>❤</span><span>❤</span><span>❤</span>
+  </div>
+
+  <section style="text-align: center; max-width: 600px; padding: 20px; z-index: 2;">
+    <h1 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 20px; color: #fff;">
+      Terima kasih, Sayang! ❤️
+    </h1>
+    
+    <p style="font-size: 1.2rem; color: #d1c8d6; line-height: 1.8; margin-bottom: 40px; font-style: italic;">
+      "Makasih ya sudah mau meluangkan waktu buat melihat website kecil ini. Aku sadar ini sederhana, tapi di dalamnya aku naruh banyak cerita dan rasa buat kamu. Kehadiran kamu adalah hal terindah yang pernah aku punya. Makasih sudah jadi alasan aku buat senyum setiap hari. Semoga kita bisa terus tumbuh bersama."
+    </p>
+
+    <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+      <a href="download.html" class="btn" style="background: #ff4d79; border: none; padding: 12px 25px; border-radius: 50px; text-decoration: none; color: white; font-weight: 600;">
+        Klik aja kalo kepo 💌
+      </a>
+      <a href="../index.html" class="btn-back" style="padding: 12px 25px; text-decoration: none; color: #888;">
+        ← Kembali ke Beranda
+      </a>
+    </div>
+  </section>
+
+  <div class="loader" id="loader">
+    <div class="loader-content">
+      <div class="heart">❤️</div>
+      <p>Mwehehehehehehe.....</p>
+    </div>
+  </div>
+
+  <script>
+    // Fade out loader setelah 1.5 detik
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('fade-out');
+      }, 1500);
+    });
+  </script>
+
+  <script src="../script.js"></script>
+  <audio id="bgmusic" loop>
+  <source src="../assets/music/song.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn">🎵 Play Music</button>
+</body>
+</html>
